@@ -49,7 +49,7 @@ class CalculatorTest {
             Token.NumberToken(3.0),
             Token.NumberToken(4.0),
             Token.OperatorToken('*'),
-            Token.OperatorToken('+')
+            Token.OperatorToken('+'),
         )
         assertEquals(expected, rpn)
     }
@@ -62,7 +62,7 @@ class CalculatorTest {
             Token.NumberToken(3.0),
             Token.OperatorToken('+'),
             Token.NumberToken(4.0),
-            Token.OperatorToken('*')
+            Token.OperatorToken('*'),
         )
         assertEquals(expected, rpn)
     }
@@ -72,7 +72,7 @@ class CalculatorTest {
         val tokens = listOf(
             Token.NumberToken(2.0),
             Token.NumberToken(3.0),
-            Token.OperatorToken('+')
+            Token.OperatorToken('+'),
         )
         assertEquals(5.0, calculator.evaluateRPN(tokens))
     }
@@ -84,7 +84,7 @@ class CalculatorTest {
             Token.NumberToken(3.0),
             Token.NumberToken(4.0),
             Token.OperatorToken('*'),
-            Token.OperatorToken('+')
+            Token.OperatorToken('+'),
         )
         assertEquals(14.0, calculator.evaluateRPN(tokens))
     }

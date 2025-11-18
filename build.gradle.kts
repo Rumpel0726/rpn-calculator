@@ -1,6 +1,7 @@
 plugins {
     kotlin("jvm") version "2.1.21"
     application
+    id("org.jlleitschuh.gradle.ktlint") version "11.6.1"
 }
 
 group = "ru.yarsu"
@@ -20,6 +21,7 @@ tasks.withType<JavaExec> {
 
 dependencies {
     testImplementation(kotlin("test"))
+    testImplementation("org.junit.jupiter:junit-jupiter:5.9.2")
 }
 
 tasks.test {
@@ -28,4 +30,10 @@ tasks.test {
 
 kotlin {
     jvmToolchain(17)
+}
+
+ktlint {
+    version.set("0.50.0")
+    verbose.set(true)
+    outputToConsole.set(true)
 }

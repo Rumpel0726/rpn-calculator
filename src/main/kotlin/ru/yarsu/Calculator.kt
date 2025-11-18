@@ -9,7 +9,6 @@ class Calculator {
         return evaluateRPN(rpn)
     }
 
-    // Преобразование в обратную польскую нотацию (алгоритм сортировочной станции)
     fun convertToRPN(expression: String): List<Token> {
         val output = mutableListOf<Token>()
         val operators = ArrayDeque<Token>()
@@ -22,7 +21,8 @@ class Calculator {
                 is Token.OperatorToken -> {
                     while (operators.isNotEmpty() &&
                         operators.last() is Token.OperatorToken &&
-                        getPrecedence((operators.last() as Token.OperatorToken).operator) >= getPrecedence(token.operator)) {
+                        getPrecedence((operators.last() as Token.OperatorToken).operator) >= getPrecedence(token.operator)
+                    ) {
                         output.add(operators.removeLast())
                     }
                     operators.addLast(token)
@@ -51,7 +51,6 @@ class Calculator {
         return output
     }
 
-    // Вычисление выражения в RPN формате
     fun evaluateRPN(tokens: List<Token>): Double {
         val stack = ArrayDeque<Double>()
 
@@ -88,7 +87,6 @@ class Calculator {
         return stack.removeLast()
     }
 
-    // Разбивка строки на токены
     fun tokenize(expression: String): List<Token> {
         val tokens = mutableListOf<Token>()
         var i = 0
@@ -116,7 +114,6 @@ class Calculator {
         return tokens
     }
 
-    // Получение приоритета операторов
     private fun getPrecedence(operator: Char): Int {
         return when (operator) {
             '^' -> 3

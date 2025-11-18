@@ -7,13 +7,11 @@ fun main() {
     println("Поддерживаемые операции: +, -, *, /, ^, скобки")
     println("Введите 'exit' для выхода")
 
-    // Используем System.console() для корректной работы в консоли
     val console = System.console()
 
     while (true) {
         print("Введите выражение: ")
 
-        // Явно считываем с консоли
         val input = if (console != null) {
             console.readLine()?.trim() ?: continue
         } else {
@@ -34,7 +32,6 @@ fun main() {
                     val result = calculator.calculate(input)
                     println("Результат: $result")
 
-                    // Демонстрация RPN
                     val rpn = calculator.convertToRPN(input)
                     println("RPN: ${rpn.joinToString(" ") { formatToken(it) }}")
                 } catch (e: Exception) {
