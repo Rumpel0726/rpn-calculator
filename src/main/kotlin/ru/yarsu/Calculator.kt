@@ -212,8 +212,8 @@ class Calculator {
 
     private fun getPrecedence(operator: Char): Int {
         return when (operator) {
-            '^' -> 3
-            '*', '/' -> 2
+            '^' -> 2
+            '*', '/' -> 3
             '+', '-' -> 1
             else -> 0
         }
